@@ -103,4 +103,5 @@ function backup(){const a=document.createElement('a');a.href=URL.createObjectURL
 function restore(f){if(!f||!confirm('النسخة دي هتحل محل البيانات الحالية. تكمل؟'))return;f.text().then(t=>{const x=JSON.parse(t);if(!x.products||!x.stock||!x.sales)throw 0;D=x;cart={};save();draw()}).catch(()=>alert('الملف مش نسخة سليمة'))}
 draw();navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
 'serviceWorker'in navigator&&navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('click',e=>{const r=document.documentElement;if(e.target.tagName!=='INPUT'&&matchMedia('(pointer:coarse)').matches&&!document.fullscreenElement&&r.requestFullscreen)r.requestFullscreen().catch(()=>{})},true);
 </script></body></html>
